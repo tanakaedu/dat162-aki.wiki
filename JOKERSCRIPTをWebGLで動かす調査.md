@@ -20,6 +20,10 @@ http://d.hatena.ne.jp/nakamura001/20110615/1308153980 を参考に、日本語�
 - [Hierarchy]ビューから[Wide]>[Canvas]>[MessageFrame]を開いて、[message_area]を選択
 - [Inspector]ビューの[Font]欄の右の◎をクリック
 - [mikachan]フォントを選択
+- [Project]ビューから[JOKER_GAME]>[Resources]>[novel]>[data]>[prefab]フォルダーを開く
+- [Text]を選択
+- [Inspector]ビューの[Font]欄の右の◎をクリック
+- [mikachan]フォントを選択
 以上で、WebGLでビルドしても、文字が表示されるようになる。
 
 
