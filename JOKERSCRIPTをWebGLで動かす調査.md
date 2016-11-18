@@ -1,4 +1,4 @@
-# 問題１：MessageFrameの子供のTextが表示されていない
+# 問題１：文字が描画されない
 ## 調査1
 - Canvas直下のTextが表示されるかチェック
   - 半角英数は表示されるが、日本語は不可
@@ -44,28 +44,15 @@ http://d.hatena.ne.jp/nakamura001/20110615/1308153980 を参考に、日本語�
 - [WebGL Memory Size]を増やす(512など)
 - [Build And Run]でリビルドして、動作を再確認。エラーがなくなるまで、容量を増やす
 
+以上で動作したが、他のページを開いていたりすると、WebGLに割る当てる容量が足りない、というエラーが発生する場合がある。メモリ割り当ては、作品が動作する最低限に調整する。
 
+動作を確認したら、以下でデバッグ設定をはずしておく(動作が不安定な場合は、チェックしたまましばらく配信して、ユーザーからの報告をしてもらったほうがいいかもしれない。)
+- [File]>[Build Settings]を選択
+- [Development Build]のチェックを外す
+- [Player Settings]をクリック
+- [Inspector]ビューの[Publishing Settings]欄を開く
+- [Enable Exceptions]欄を[None]に戻す
 
-
-
-  - message_areaをMessageFrameから外に出す
-    - 表示されるが、MessageFrameの奥になる
-
-- 原因の仮説
-  - UI間の優先順位が指定されておらず、テキストの描画がキャンセルされるか、奥に隠れた
-- 解決策の仮説
-  - UI間の優先順位を調整する
-- 調査
-  - 上記の方法をWebで検索
-    - 「unity3d UI 優先順位」で検索
-    - http://albatrus.com/main/unity/7402 を読むと、Hierarchy内の並び順で優先順位が変えられることがわかった。Hierarchyビューで下に位置しているオブジェクトが、上に重ねて描画される
-
-- 解決手順
-  - [Hierarchy]ビューから[Wide]>[Canvas]>[MessageFrame]を開く
-  - [message_area]をドラッグして、[Canvas]の上にドロップ
-  - [message_area]をドラッグして、[MessageFrame]の下に移動
+以上で、[Build]でリビルドする。
 
 以上。
-
-
-
